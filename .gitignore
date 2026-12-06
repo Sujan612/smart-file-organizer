@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+backend/dist/
+backend/build/
+*.spec
+
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
