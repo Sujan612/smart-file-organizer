@@ -1,0 +1,25 @@
+name: smart_file_organizer
+description: Sort messy folders into tidy category folders, with preview and undo.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # A native "choose folder" dialog (Flutter has none built in).
+  file_picker: ">=8.1.0 <9.0.0"
+  # Where the Android/iOS engine keeps settings and history.
+  path_provider: ">=2.1.0 <3.0.0"
+  # Android only: asks for "All files access" so Downloads can be organized.
+  permission_handler: ">=11.3.0 <14.0.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"
+
+flutter:
+  uses-material-design: true
