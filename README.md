@@ -1,14 +1,24 @@
 # Smart File Organizer
 
-A small app that sorts the loose files in a folder (Downloads, Desktop, ...) into category folders such as Images, Documents and Archives.
+![Flutter](https://img.shields.io/badge/UI-Flutter-02569B?logo=flutter&logoColor=white)
+![Python](https://img.shields.io/badge/engine-Python%203.9%2B-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-It always shows a preview first, never overwrites a file, and every run can be undone. The UI is Flutter; the sorting engine is plain Python (standard library only).
+Sorts the loose files in a folder (Downloads, Desktop, ...) into category folders such as Images, Documents and Archives.
+
+**Preview first. Never overwrite. Always undoable.**
+
+The UI is Flutter. The desktop sorting engine is Python (standard library only), with a Dart port for Android, iOS and the web preview.
+
+**Contents:** [Screenshots](#screenshots) · [Features](#features) · [How it works](#how-it-works) · [Quick start](#quick-start-windows) · [Platforms](#platforms-and-screen-sizes) · [Testing](#testing) · [Releases](#build-a-release)
+
+## Why I built it
 
 I built it because my Downloads folder was a mess and the sorting scripts I had written before would overwrite files, cut `.tar.gz` into `.gz`, and had no way back.
 
 ## Screenshots
 
-These are from the browser preview build (`docs/screenshots`), which runs the same classification rules. The desktop app uses the same layout. I will replace them with Windows captures.
+These are from the browser preview build, which runs the same classification rules and uses the same layout as the desktop app.
 
 | Splash | Preview before moving | 
 |---|---|
@@ -18,7 +28,7 @@ These are from the browser preview build (`docs/screenshots`), which runs the sa
 |---|---|---|
 | ![Settings](docs/screenshots/03-settings.png) | ![Dark](docs/screenshots/04-dark.png) | ![Mobile](docs/screenshots/05-mobile.png) |
 
-## What it does
+## Features
 
 - Pick a folder (dialog, typed path, or quick chips) and preview where each file would go
 - Organize with progress and a Stop button; what was already moved is kept
@@ -27,6 +37,17 @@ These are from the browser preview build (`docs/screenshots`), which runs the sa
 - Name clash becomes `name (1).ext` instead of an overwrite
 - Custom rules (`.psd` to `Design work`), ignored types, hidden-file and unknown-file options, light and dark theme
 - Refuses system folders; skips symlinks, hidden and system files
+
+## How it works
+
+```mermaid
+flowchart LR
+    UI[Flutter UI] -->|desktop: JSON lines| PY[Python engine]
+    UI -->|Android / iOS| DART[Dart engine]
+    UI -->|web| PRE[Dart classifier, preview only]
+```
+
+The same scenarios are run through the Python and Dart engines and the results must match.
 
 ## Project layout
 
@@ -39,12 +60,13 @@ scripts/    Release build scripts (Windows, macOS/Linux)
 
 More detail: [Architecture](docs/ARCHITECTURE.md) | [Tech stack](docs/TECH_STACK.md) | [Testing](docs/TESTING.md) | [Planning](docs/PLANNING.md)
 
-## Run it (development, Windows)
+## Quick start (Windows)
 
 Requirements: Flutter 3.24+ with Windows desktop enabled, Python 3.9+ on PATH.
 
 ```powershell
-cd app
+git clone https://github.com/Sujan612/smart-file-organizer.git
+cd smart-file-organizer/app
 flutter pub get   # if you see "Member not found: platform", delete pubspec.lock first
 flutter run -d windows
 ```
@@ -98,9 +120,7 @@ In `ios/Runner/Info.plist` add `UISupportsDocumentBrowser` = true and `LSSupport
 
 Install `python3`, then `flutter create --platforms=linux .` and `flutter run -d linux`. Build with `./scripts/build_unix.sh`.
 
-After pulling this version run `flutter pub get` again: two small packages were added (`path_provider`, `permission_handler`).
-
-## Test
+## Testing
 
 ```powershell
 cd backend
@@ -119,7 +139,7 @@ python tool/compare_engines.py           # Python engine vs Dart engine, same sc
 ```
 Produces `app\build\windows\x64\runner\Release\` with `backend\sfo_backend.exe` inside it. Zip that folder to share it.
 
-## First-run checklist (about 5 minutes)
+## Manual check (about 5 minutes)
 
 1. Splash animates, then the app opens. Rename `backend` temporarily: the splash must show an error with Try again.
 2. Make a scratch folder with `a.JPG`, `b.pdf`, `c.tar.gz`, `d.xyz`, `a.png` and `Images\a.png`.
@@ -131,3 +151,13 @@ Produces `app\build\windows\x64\runner\Release\` with `backend\sfo_backend.exe` 
 ## Data
 
 Settings and history live in `%APPDATA%\SmartFileOrganizer` (`config.json`, `history.json`).
+
+## Known limitations
+
+- macOS and iOS builds have not been run yet.
+- The web version can only preview; browsers cannot move files.
+- Android needs "All files access", which Google Play restricts, so install the APK directly.
+
+## License
+
+[MIT](LICENSE)
